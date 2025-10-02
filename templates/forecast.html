@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>5-day forecast {% if city %} — {{ city }}{% endif %}</h1>
+
+  {% if not forecast %}
+    <p>Use the search form (top-right) or the search box to request a city forecast.</p>
+  {% else %}
+    <div class="row">
+      <div class="col-md-6">
+        <table class="table table-striped">
+          <thead><tr><th>Date</th><th>Min</th><th>Max</th><th>Weather</th></tr></thead>
+          <tbody>
+            {% for f in forecast %}
+            <tr>
+              <td>{{ f.date }}</td>
+              <td>{{ f.min }} °C</td>
+              <td>{{ f.max }} °C</td>
+              <td>
+                <img src="https://openweathermap.org/img/wn/{{ f.icon }}@2x.png" style="height:40px">
+                <span>{{ f.description }}</span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="col-md-6">
+        <canvas id="tempChart" width="400" height="300"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart.js -->
+    {% if forecast %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const chartLabels = {{ labels|tojson }};
+        const minData = {{ min_temps|tojson }};
+        const maxData = {{ max_temps|tojson }};
+        const avgData = {{ avg_temps|tojson }};
+
+        const ctx = document.getElementById('tempChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+            labels: chartLabels,
+            datasets: [
+                { label: 'Min (°C)', data: minData, borderColor: 'blue', fill: false, tension: 0.2 },
+                { label: 'Avg (°C)', data: avgData, borderColor: 'green', fill: false, tension: 0.2 },
+                { label: 'Max (°C)', data: maxData, borderColor: 'red', fill: false, tension: 0.2 }
+                ]
+        }
+     });
+    </script>
+{% endif %}
+
+  {% endif %}
+{% endblock %}

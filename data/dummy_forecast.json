@@ -1,0 +1,9 @@
+{
+  "list": [
+    {"dt_txt":"2025-09-28 12:00:00","main":{"temp":24,"temp_min":22,"temp_max":25},"weather":[{"description":"clear sky","icon":"01d"}]},
+    {"dt_txt":"2025-09-29 12:00:00","main":{"temp":23,"temp_min":21,"temp_max":24},"weather":[{"description":"few clouds","icon":"02d"}]},
+    {"dt_txt":"2025-09-30 12:00:00","main":{"temp":22,"temp_min":20,"temp_max":23},"weather":[{"description":"scattered clouds","icon":"03d"}]},
+    {"dt_txt":"2025-10-01 12:00:00","main":{"temp":21,"temp_min":19,"temp_max":22},"weather":[{"description":"light rain","icon":"10d"}]},
+    {"dt_txt":"2025-10-02 12:00:00","main":{"temp":20,"temp_min":18,"temp_max":21},"weather":[{"description":"overcast clouds","icon":"04d"}]}
+  ]
+}

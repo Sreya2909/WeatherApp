@@ -1,0 +1,6 @@
+{
+  "weather":[{"description":"clear sky","icon":"01d"}],
+  "main":{"temp":25.5,"humidity":40},
+  "name":"Sample City",
+  "sys":{"country":"SC"}
+}
